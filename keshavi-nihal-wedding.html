@@ -1,0 +1,1382 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Keshavi ❤️ Nihal — Wedding Invitation</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --peach: #F9C9A8;
+    --blush: #F2ADBF;
+    --ivory: #FDF6EE;
+    --lavender: #D8C7F0;
+    --gold: #C9963A;
+    --gold-light: #E8C879;
+    --rose: #E87EA1;
+    --deep: #7A3B5C;
+    --text: #4A2E3A;
+    --text-light: #8B6578;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--ivory);
+    color: var(--text);
+    font-family: 'Jost', sans-serif;
+    overflow-x: hidden;
+  }
+
+  /* ─── FLOATING PETALS ─── */
+  .petal-canvas {
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    pointer-events: none;
+    z-index: 0;
+    overflow: hidden;
+  }
+
+  .petal {
+    position: absolute;
+    opacity: 0;
+    animation: floatPetal linear infinite;
+    font-size: 1.2rem;
+  }
+
+  @keyframes floatPetal {
+    0% { transform: translateY(-20px) rotate(0deg); opacity: 0; }
+    10% { opacity: 0.6; }
+    90% { opacity: 0.4; }
+    100% { transform: translateY(110vh) rotate(720deg); opacity: 0; }
+  }
+
+  /* ─── HERO ─── */
+  #hero {
+    position: relative;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 2rem;
+    background: linear-gradient(160deg, #FEF0E8 0%, #FDF0F5 35%, #F5ECFF 65%, #FEF5E7 100%);
+    overflow: hidden;
+  }
+
+  .hero-bg-orb {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(80px);
+    opacity: 0.5;
+    animation: orbFloat 8s ease-in-out infinite alternate;
+  }
+
+  .orb1 { width: 500px; height: 500px; background: radial-gradient(circle, #F2ADBF88, #F9C9A844); top: -100px; left: -150px; }
+  .orb2 { width: 400px; height: 400px; background: radial-gradient(circle, #D8C7F066, #F9C9A844); bottom: -80px; right: -100px; animation-delay: -4s; }
+  .orb3 { width: 300px; height: 300px; background: radial-gradient(circle, #E8C87944, transparent); top: 40%; left: 40%; animation-delay: -2s; }
+
+  @keyframes orbFloat {
+    from { transform: translate(0, 0) scale(1); }
+    to { transform: translate(30px, -30px) scale(1.1); }
+  }
+
+  .hero-floral-top {
+    position: absolute;
+    top: 0; left: 50%;
+    transform: translateX(-50%);
+    font-size: 6rem;
+    opacity: 0.12;
+    line-height: 1;
+    letter-spacing: -0.5rem;
+    user-select: none;
+    animation: slowSpin 40s linear infinite;
+  }
+
+  @keyframes slowSpin {
+    from { transform: translateX(-50%) rotate(0deg); }
+    to { transform: translateX(-50%) rotate(360deg); }
+  }
+
+  .hero-badge {
+    display: inline-block;
+    background: linear-gradient(135deg, var(--gold), var(--gold-light));
+    color: white;
+    font-family: 'Jost', sans-serif;
+    font-size: 0.65rem;
+    font-weight: 500;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    padding: 0.4rem 1.2rem;
+    border-radius: 50px;
+    margin-bottom: 2rem;
+    opacity: 0;
+    animation: fadeSlideUp 1s ease 0.3s forwards;
+    box-shadow: 0 4px 20px rgba(201,150,58,0.3);
+  }
+
+  .hero-names {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(4rem, 12vw, 9rem);
+    font-weight: 300;
+    line-height: 0.95;
+    color: var(--deep);
+    opacity: 0;
+    animation: fadeSlideUp 1.2s ease 0.5s forwards;
+    position: relative;
+    z-index: 1;
+  }
+
+  .hero-names .amp {
+    display: block;
+    font-size: 0.35em;
+    color: var(--gold);
+    font-style: italic;
+    margin: 0.15em 0;
+    animation: heartPulse 2s ease-in-out infinite;
+  }
+
+  @keyframes heartPulse {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.08); }
+  }
+
+  .hero-tagline {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: clamp(1rem, 2.5vw, 1.4rem);
+    color: var(--text-light);
+    margin-top: 1.5rem;
+    max-width: 480px;
+    line-height: 1.6;
+    opacity: 0;
+    animation: fadeSlideUp 1.2s ease 0.9s forwards;
+    position: relative;
+    z-index: 1;
+  }
+
+  .hero-date-line {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin-top: 1.5rem;
+    opacity: 0;
+    animation: fadeSlideUp 1.2s ease 1.1s forwards;
+  }
+
+  .hero-date-line span {
+    font-size: 0.7rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--text-light);
+  }
+
+  .hero-date-line::before, .hero-date-line::after {
+    content: '';
+    width: 50px;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--gold));
+  }
+
+  .hero-date-line::after { background: linear-gradient(90deg, var(--gold), transparent); }
+
+  .cta-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    margin-top: 2.5rem;
+    padding: 0.9rem 2.5rem;
+    background: linear-gradient(135deg, var(--deep), #B5547A);
+    color: white;
+    font-family: 'Jost', sans-serif;
+    font-size: 0.8rem;
+    font-weight: 500;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    text-decoration: none;
+    border-radius: 50px;
+    border: none;
+    cursor: pointer;
+    opacity: 0;
+    animation: fadeSlideUp 1.2s ease 1.3s forwards;
+    box-shadow: 0 8px 30px rgba(122,59,92,0.3);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    position: relative;
+    z-index: 1;
+  }
+
+  .cta-btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 16px 40px rgba(122,59,92,0.4);
+  }
+
+  .scroll-hint {
+    position: absolute;
+    bottom: 2rem;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.4rem;
+    opacity: 0;
+    animation: fadeIn 1s ease 2s forwards;
+  }
+
+  .scroll-hint span {
+    font-size: 0.6rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--text-light);
+  }
+
+  .scroll-arrow {
+    width: 1.2rem;
+    height: 1.2rem;
+    border-right: 1px solid var(--gold);
+    border-bottom: 1px solid var(--gold);
+    transform: rotate(45deg);
+    animation: bounce 1.5s ease-in-out infinite;
+  }
+
+  @keyframes bounce {
+    0%, 100% { transform: rotate(45deg) translateY(0); }
+    50% { transform: rotate(45deg) translateY(5px); }
+  }
+
+  /* ─── DIVIDER ─── */
+  .divider {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 1rem;
+    padding: 3rem 2rem 0;
+  }
+
+  .divider-line {
+    flex: 1;
+    max-width: 120px;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--gold));
+  }
+
+  .divider-line.right { background: linear-gradient(90deg, var(--gold), transparent); }
+
+  .divider-icon { font-size: 1.2rem; }
+
+  /* ─── SECTIONS COMMON ─── */
+  section {
+    position: relative;
+    z-index: 1;
+  }
+
+  .section-label {
+    font-size: 0.65rem;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--gold);
+    font-weight: 500;
+    display: block;
+    margin-bottom: 1rem;
+  }
+
+  .section-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(2.2rem, 5vw, 3.5rem);
+    font-weight: 400;
+    color: var(--deep);
+    line-height: 1.1;
+  }
+
+  .reveal {
+    opacity: 0;
+    transform: translateY(40px);
+    transition: opacity 0.8s ease, transform 0.8s ease;
+  }
+
+  .reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* ─── INVITE SECTION ─── */
+  #invite {
+    padding: 5rem 2rem 4rem;
+    max-width: 780px;
+    margin: 0 auto;
+    text-align: center;
+  }
+
+  .invite-poem {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(1.1rem, 2.5vw, 1.45rem);
+    line-height: 2;
+    color: var(--text);
+    font-style: italic;
+  }
+
+  .invite-poem strong {
+    font-style: normal;
+    color: var(--deep);
+    font-weight: 600;
+  }
+
+  .invite-box {
+    margin-top: 3rem;
+    padding: 2.5rem 3rem;
+    background: linear-gradient(135deg, rgba(249,201,168,0.04), rgba(216,199,240,0.04));
+    border: 1px solid rgba(201,150,58,0.06);
+    border-radius: 20px;
+    backdrop-filter: blur(4px);
+    box-shadow: none;
+  }
+
+  .invite-families {
+    display: flex;
+    justify-content: center;
+    gap: 4rem;
+    flex-wrap: wrap;
+    margin-top: 2rem;
+  }
+
+  .family-block { text-align: center; }
+
+  .family-role {
+    font-size: 0.72rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 0.3rem;
+  }
+
+  .family-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.55rem;
+    color: var(--deep);
+    font-weight: 600;
+  }
+
+  .family-sub {
+    font-size: 0.93rem;
+    color: var(--text-light);
+    margin-top: 0.2rem;
+  }
+
+  /* ─── EVENTS SECTION ─── */
+  #events {
+    padding: 5rem 2rem;
+    background: linear-gradient(180deg, transparent 0%, rgba(242,173,191,0.08) 50%, transparent 100%);
+  }
+
+  .events-header {
+    text-align: center;
+    margin-bottom: 3.5rem;
+  }
+
+  .events-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 1.5rem;
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+
+  .event-card {
+    position: relative;
+    background: white;
+    border-radius: 24px;
+    padding: 2rem 1.8rem;
+    border: 1px solid rgba(201,150,58,0.15);
+    box-shadow: 0 4px 30px rgba(122,59,92,0.06);
+    overflow: hidden;
+    transition: transform 0.4s ease, box-shadow 0.4s ease;
+    cursor: default;
+  }
+
+  .event-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 4px;
+    border-radius: 24px 24px 0 0;
+  }
+
+  .event-card:nth-child(1)::before { background: linear-gradient(90deg, #F9C9A8, #E8C879); }
+  .event-card:nth-child(2)::before { background: linear-gradient(90deg, #F2ADBF, #E87EA1); }
+  .event-card:nth-child(3)::before { background: linear-gradient(90deg, #D8C7F0, #B8A0E8); }
+  .event-card:nth-child(4)::before { background: linear-gradient(90deg, #C9963A, #E8C879); }
+
+  .event-card::after {
+    content: '';
+    position: absolute;
+    bottom: -30px; right: -30px;
+    width: 100px; height: 100px;
+    border-radius: 50%;
+    opacity: 0.06;
+    transition: opacity 0.3s ease;
+  }
+
+  .event-card:nth-child(1)::after { background: #F9C9A8; }
+  .event-card:nth-child(2)::after { background: #E87EA1; }
+  .event-card:nth-child(3)::after { background: #D8C7F0; }
+  .event-card:nth-child(4)::after { background: #C9963A; }
+
+  .event-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 20px 60px rgba(122,59,92,0.14);
+  }
+
+  .event-card:hover::after { opacity: 0.15; }
+
+  .event-icon {
+    font-size: 2.2rem;
+    margin-bottom: 1rem;
+    display: block;
+    animation: iconFloat 3s ease-in-out infinite;
+  }
+
+  @keyframes iconFloat {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-5px); }
+  }
+
+  .event-card:nth-child(2) .event-icon { animation-delay: 0.5s; }
+  .event-card:nth-child(3) .event-icon { animation-delay: 1s; }
+  .event-card:nth-child(4) .event-icon { animation-delay: 1.5s; }
+
+  .event-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.7rem;
+    font-weight: 600;
+    color: var(--deep);
+    margin-bottom: 0.8rem;
+  }
+
+  .event-date-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    background: linear-gradient(135deg, var(--gold), var(--gold-light));
+    color: white;
+    font-size: 0.68rem;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    padding: 0.3rem 0.9rem;
+    border-radius: 50px;
+    margin-bottom: 1rem;
+  }
+
+  .event-time {
+    font-size: 0.85rem;
+    color: var(--text-light);
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    margin-bottom: 0.4rem;
+  }
+
+  .event-venue {
+    font-size: 0.85rem;
+    color: var(--text);
+    font-weight: 500;
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    line-height: 1.4;
+  }
+
+  /* ─── VENUE SECTION ─── */
+  #venue {
+    padding: 5rem 2rem;
+    max-width: 900px;
+    margin: 0 auto;
+    text-align: center;
+  }
+
+  .venue-cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+    gap: 1.5rem;
+    margin-top: 3rem;
+  }
+
+  .venue-card {
+    border-radius: 24px;
+    overflow: hidden;
+    box-shadow: 0 8px 40px rgba(122,59,92,0.1);
+    transition: transform 0.4s ease;
+    position: relative;
+  }
+
+  .venue-card:hover { transform: scale(1.02); }
+
+  .venue-illustration {
+    height: 180px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 5rem;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .venue-card:nth-child(1) .venue-illustration {
+    background: linear-gradient(135deg, #FEF0E8, #F9C9A8);
+  }
+
+  .venue-card:nth-child(2) .venue-illustration {
+    background: linear-gradient(135deg, #F5ECFF, #D8C7F0);
+  }
+
+  .venue-illustration::before {
+    content: '';
+    position: absolute;
+    width: 200px; height: 200px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.3);
+    bottom: -60px; right: -40px;
+  }
+
+  .venue-info {
+    padding: 1.5rem 2rem;
+    background: white;
+    text-align: left;
+  }
+
+  .venue-info h3 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.5rem;
+    color: var(--deep);
+    margin-bottom: 0.4rem;
+  }
+
+  .venue-info p {
+    font-size: 0.85rem;
+    color: var(--text-light);
+    line-height: 1.6;
+  }
+
+  .venue-tag {
+    display: inline-block;
+    font-size: 0.62rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--gold);
+    background: rgba(201,150,58,0.1);
+    padding: 0.25rem 0.7rem;
+    border-radius: 50px;
+    margin-bottom: 0.6rem;
+  }
+
+  /* ─── CLOSING SECTION ─── */
+  #closing {
+    padding: 6rem 2rem;
+    text-align: center;
+    background: linear-gradient(160deg, #FEF0E8 0%, #FDF0F5 50%, #F5ECFF 100%);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .closing-floral {
+    font-size: 4rem;
+    opacity: 0.12;
+    line-height: 1;
+    letter-spacing: 0.5rem;
+    margin-bottom: 2rem;
+    user-select: none;
+  }
+
+  .closing-quote {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(1.4rem, 4vw, 2.2rem);
+    font-style: italic;
+    color: var(--deep);
+    max-width: 600px;
+    margin: 0 auto 1.5rem;
+    line-height: 1.5;
+  }
+
+  .closing-sub {
+    font-size: 0.9rem;
+    color: var(--text-light);
+    max-width: 420px;
+    margin: 0 auto 3rem;
+    line-height: 1.8;
+  }
+
+  .cta-final {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    padding: 1rem 2.8rem;
+    background: linear-gradient(135deg, var(--gold), var(--gold-light));
+    color: white;
+    font-family: 'Jost', sans-serif;
+    font-size: 0.8rem;
+    font-weight: 500;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    border-radius: 50px;
+    text-decoration: none;
+    box-shadow: 0 8px 30px rgba(201,150,58,0.35);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+  }
+
+  .cta-final:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 16px 40px rgba(201,150,58,0.45);
+  }
+
+  .closing-border {
+    display: flex;
+    justify-content: center;
+    gap: 0.5rem;
+    margin-top: 4rem;
+    font-size: 1.5rem;
+    animation: floralPulse 3s ease-in-out infinite;
+  }
+
+  @keyframes floralPulse {
+    0%, 100% { opacity: 0.4; transform: scale(1); }
+    50% { opacity: 0.8; transform: scale(1.05); }
+  }
+
+  /* ─── FOOTER ─── */
+  footer {
+    text-align: center;
+    padding: 2rem;
+    font-size: 0.75rem;
+    color: var(--text-light);
+    letter-spacing: 0.1em;
+    background: white;
+    border-top: 1px solid rgba(201,150,58,0.1);
+  }
+
+  /* ─── KEYFRAMES ─── */
+  @keyframes fadeSlideUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+
+  /* ─── RESPONSIVE ─── */
+  @media (max-width: 600px) {
+    .invite-families { gap: 2rem; }
+    .invite-box { padding: 1.8rem 1.5rem; }
+    .events-grid { grid-template-columns: 1fr; }
+    .venue-cards { grid-template-columns: 1fr; }
+  }
+
+  /* Nav dots */
+  .nav-dots {
+    position: fixed;
+    right: 1.5rem;
+    top: 50%;
+    transform: translateY(-50%);
+    display: flex;
+    flex-direction: column;
+    gap: 0.7rem;
+    z-index: 100;
+  }
+
+  .nav-dot {
+    width: 8px; height: 8px;
+    border-radius: 50%;
+    background: rgba(201,150,58,0.3);
+    cursor: pointer;
+    transition: background 0.3s ease, transform 0.3s ease;
+  }
+
+  .nav-dot.active {
+    background: var(--gold);
+    transform: scale(1.4);
+  }
+
+  @media (max-width: 768px) { .nav-dots { display: none; } }
+</style>
+</head>
+<body>
+
+<!-- Petal Canvas -->
+<div class="petal-canvas" id="petalCanvas"></div>
+
+<!-- Nav Dots -->
+<nav class="nav-dots">
+  <div class="nav-dot active" data-target="hero"></div>
+  <div class="nav-dot" data-target="invite"></div>
+  <div class="nav-dot" data-target="events"></div>
+  <div class="nav-dot" data-target="venue"></div>
+  <div class="nav-dot" data-target="closing"></div>
+</nav>
+
+<!-- ══════════ HERO ══════════ -->
+<section id="hero">
+  <div class="hero-bg-orb orb1"></div>
+  <div class="hero-bg-orb orb2"></div>
+  <div class="hero-bg-orb orb3"></div>
+  <div class="hero-floral-top">🌸🌺🌸🌺🌸</div>
+
+  <span class="hero-badge">Together Forever — April 2025</span>
+
+  <h1 class="hero-names">
+    Keshavi
+    <span class="amp">❤️</span>
+    Nihal
+  </h1>
+
+  <p class="hero-tagline">
+    Two souls, one promise — written in the stars, sealed with love.
+    <br>We joyfully invite you to witness our forever begin.
+  </p>
+
+  <div class="hero-date-line">
+    <span>29 & 30 April 2025</span>
+  </div>
+
+  <a href="#invite" class="cta-btn">
+    ✦ &nbsp;Celebrate With Us
+  </a>
+
+  <div class="scroll-hint">
+    <span>Scroll</span>
+    <div class="scroll-arrow"></div>
+  </div>
+</section>
+
+<!-- ══════════ INVITE ══════════ -->
+<section id="invite">
+  <div class="reveal">
+    <span class="section-label">With Love & Blessings</span>
+    <h2 class="section-title">A Beautiful Beginning Awaits</h2>
+  </div>
+
+  <div class="divider reveal" style="margin-bottom:0;">
+    <div class="divider-line"></div>
+    <span class="divider-icon">🌺</span>
+    <div class="divider-line right"></div>
+  </div>
+
+  <div class="reveal" style="margin-top: 2.5rem;">
+    <p class="invite-poem">
+      With hearts full of gratitude and eyes shimmering with joy,<br>
+      we stand at the threshold of a new chapter —<br><br>
+      <strong>Keshavi & Nihal</strong><br><br>
+      are stepping into forever, hand in hand.<br><br>
+      We humbly request the blessing of your presence<br>
+      as two families become one,<br>
+      and two hearts find their truest home — in each other.
+    </p>
+  </div>
+
+  <div class="invite-box reveal" style="margin-top: 3rem;">
+    <span class="section-label" style="display:block; text-align:center; font-size: 0.75rem;">Together, Our Families Welcome You</span>
+    <div class="invite-families">
+      <div class="family-block">
+        <div class="family-role">Bride's Family</div>
+        <div class="family-name">Keshavi</div>
+        <div class="family-sub">D/o Shri Duli Chand Vijay<br>&amp; Smt. Yogita Vijay</div>
+      </div>
+      <div style="display:flex;align-items:center;font-size:2rem;color:var(--gold);opacity:0.5;">🤝</div>
+      <div class="family-block">
+        <div class="family-role">Groom's Family</div>
+        <div class="family-name">Nihal</div>
+        <div class="family-sub">S/o Shri Narayan Ji Vijay<br>&amp; Smt. Harpyari Devi Vijay</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ EVENTS ══════════ -->
+<section id="events">
+  <div class="events-header reveal">
+    <span class="section-label">Mark Your Calendar</span>
+    <h2 class="section-title">The Celebrations</h2>
+    <p style="margin-top:1rem; color:var(--text-light); max-width:500px; margin-left:auto; margin-right:auto; font-size:0.9rem; line-height:1.8;">
+      Four joyful occasions, one unforgettable union. Every moment crafted with love.
+    </p>
+  </div>
+
+  <style>
+    .luxury-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 2rem;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 1rem;
+    }
+
+    .lux-card {
+      position: relative;
+      border-radius: 28px;
+      overflow: hidden;
+      cursor: pointer;
+      transform-style: preserve-3d;
+      transition: transform 0.6s cubic-bezier(0.23, 1, 0.32, 1), box-shadow 0.6s ease;
+      animation: cardEntrance 0.8s ease both;
+    }
+
+    .lux-card:nth-child(1) { animation-delay: 0.1s; }
+    .lux-card:nth-child(2) { animation-delay: 0.25s; }
+    .lux-card:nth-child(3) { animation-delay: 0.4s; }
+    .lux-card:nth-child(4) { animation-delay: 0.55s; }
+
+    @keyframes cardEntrance {
+      from { opacity: 0; transform: translateY(60px) scale(0.92); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    .lux-card:hover {
+      transform: translateY(-14px) scale(1.02);
+      box-shadow: 0 40px 80px rgba(0,0,0,0.18);
+    }
+
+    /* Card backgrounds */
+    .lux-card-1 { background: linear-gradient(135deg, #1a0a00 0%, #3d1a00 40%, #6b2d00 100%); }
+    .lux-card-2 { background: linear-gradient(135deg, #0a001a 0%, #1a0038 40%, #3d0070 100%); }
+    .lux-card-3 { background: linear-gradient(135deg, #001a0a 0%, #003820 40%, #00693a 100%); }
+    .lux-card-4 { background: linear-gradient(135deg, #1a000a 0%, #3d0018 40%, #700030 100%); }
+
+    .lux-card-inner {
+      position: relative;
+      padding: 2.2rem 2rem 2rem;
+      min-height: 320px;
+      display: flex;
+      flex-direction: column;
+      z-index: 2;
+    }
+
+    /* Shimmer overlay */
+    .lux-shimmer {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(105deg, transparent 40%, rgba(255,255,255,0.06) 50%, transparent 60%);
+      background-size: 200% 100%;
+      animation: shimmer 3s ease-in-out infinite;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    @keyframes shimmer {
+      0% { background-position: 200% 0; }
+      100% { background-position: -200% 0; }
+    }
+
+    /* Glowing orb per card */
+    .lux-orb {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(60px);
+      pointer-events: none;
+      z-index: 0;
+      animation: orbPulse 4s ease-in-out infinite alternate;
+    }
+
+    @keyframes orbPulse {
+      from { opacity: 0.5; transform: scale(1); }
+      to { opacity: 0.9; transform: scale(1.2); }
+    }
+
+    .lux-card-1 .lux-orb { background: #FF8C00; width: 180px; height: 180px; bottom: -60px; right: -40px; }
+    .lux-card-2 .lux-orb { background: #9B59FF; width: 160px; height: 160px; bottom: -50px; right: -30px; }
+    .lux-card-3 .lux-orb { background: #00D68F; width: 170px; height: 170px; bottom: -55px; right: -35px; }
+    .lux-card-4 .lux-orb { background: #FF3975; width: 160px; height: 160px; bottom: -50px; right: -30px; }
+
+    /* Second orb top-left accent */
+    .lux-orb2 {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(40px);
+      pointer-events: none;
+      z-index: 0;
+      top: -30px; left: -30px;
+      width: 100px; height: 100px;
+      opacity: 0.4;
+    }
+
+    .lux-card-1 .lux-orb2 { background: #FFD700; }
+    .lux-card-2 .lux-orb2 { background: #C8A2FF; }
+    .lux-card-3 .lux-orb2 { background: #7FFFD4; }
+    .lux-card-4 .lux-orb2 { background: #FFB6C1; }
+
+    /* Gold border top */
+    .lux-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 2px;
+      z-index: 10;
+    }
+
+    .lux-card-1::before { background: linear-gradient(90deg, transparent, #FFD700, #FF8C00, #FFD700, transparent); }
+    .lux-card-2::before { background: linear-gradient(90deg, transparent, #C8A2FF, #9B59FF, #C8A2FF, transparent); }
+    .lux-card-3::before { background: linear-gradient(90deg, transparent, #7FFFD4, #00D68F, #7FFFD4, transparent); }
+    .lux-card-4::before { background: linear-gradient(90deg, transparent, #FFB6C1, #FF3975, #FFB6C1, transparent); }
+
+    /* Particle canvas inside card */
+    .lux-particles {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    /* Number badge */
+    .lux-number {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 36px; height: 36px;
+      border-radius: 50%;
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.05em;
+      margin-bottom: 1.2rem;
+      position: relative;
+      z-index: 3;
+    }
+
+    .lux-card-1 .lux-number { background: rgba(255,215,0,0.15); border: 1px solid rgba(255,215,0,0.4); color: #FFD700; }
+    .lux-card-2 .lux-number { background: rgba(200,162,255,0.15); border: 1px solid rgba(200,162,255,0.4); color: #C8A2FF; }
+    .lux-card-3 .lux-number { background: rgba(127,255,212,0.15); border: 1px solid rgba(127,255,212,0.4); color: #7FFFD4; }
+    .lux-card-4 .lux-number { background: rgba(255,182,193,0.15); border: 1px solid rgba(255,182,193,0.4); color: #FFB6C1; }
+
+    /* Icon */
+    .lux-icon {
+      font-size: 2.8rem;
+      margin-bottom: 0.8rem;
+      display: block;
+      position: relative;
+      z-index: 3;
+      filter: drop-shadow(0 0 12px currentColor);
+    }
+
+    /* Event name */
+    .lux-name {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 2rem;
+      font-weight: 600;
+      color: #ffffff;
+      margin-bottom: 0.6rem;
+      position: relative;
+      z-index: 3;
+      line-height: 1.1;
+    }
+
+    /* Divider line */
+    .lux-divider {
+      height: 1px;
+      margin: 1rem 0;
+      position: relative;
+      z-index: 3;
+      border: none;
+    }
+
+    .lux-card-1 .lux-divider { background: linear-gradient(90deg, rgba(255,215,0,0.5), transparent); }
+    .lux-card-2 .lux-divider { background: linear-gradient(90deg, rgba(200,162,255,0.5), transparent); }
+    .lux-card-3 .lux-divider { background: linear-gradient(90deg, rgba(127,255,212,0.5), transparent); }
+    .lux-card-4 .lux-divider { background: linear-gradient(90deg, rgba(255,182,193,0.5), transparent); }
+
+    /* Date pill */
+    .lux-date {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      font-size: 0.68rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      font-weight: 600;
+      padding: 0.35rem 1rem;
+      border-radius: 50px;
+      margin-bottom: 0.9rem;
+      position: relative;
+      z-index: 3;
+    }
+
+    .lux-card-1 .lux-date { background: rgba(255,215,0,0.12); border: 1px solid rgba(255,215,0,0.3); color: #FFD700; }
+    .lux-card-2 .lux-date { background: rgba(200,162,255,0.12); border: 1px solid rgba(200,162,255,0.3); color: #C8A2FF; }
+    .lux-card-3 .lux-date { background: rgba(127,255,212,0.12); border: 1px solid rgba(127,255,212,0.3); color: #7FFFD4; }
+    .lux-card-4 .lux-date { background: rgba(255,182,193,0.12); border: 1px solid rgba(255,182,193,0.3); color: #FFB6C1; }
+
+    /* Info rows */
+    .lux-info {
+      display: flex;
+      flex-direction: column;
+      gap: 0.55rem;
+      position: relative;
+      z-index: 3;
+      margin-top: auto;
+    }
+
+    .lux-info-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.6rem;
+    }
+
+    .lux-info-icon {
+      font-size: 0.9rem;
+      opacity: 0.7;
+      margin-top: 1px;
+      flex-shrink: 0;
+    }
+
+    .lux-info-text {
+      font-size: 0.82rem;
+      color: rgba(255,255,255,0.75);
+      line-height: 1.5;
+      font-weight: 400;
+    }
+
+    .lux-info-text strong {
+      color: rgba(255,255,255,0.95);
+      font-weight: 500;
+    }
+
+    /* Hover reveal effect */
+    .lux-hover-bar {
+      position: absolute;
+      bottom: 0; left: 0; right: 0;
+      height: 3px;
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 0.4s cubic-bezier(0.23, 1, 0.32, 1);
+      z-index: 10;
+    }
+
+    .lux-card:hover .lux-hover-bar { transform: scaleX(1); }
+    .lux-card-1 .lux-hover-bar { background: linear-gradient(90deg, #FFD700, #FF8C00); }
+    .lux-card-2 .lux-hover-bar { background: linear-gradient(90deg, #C8A2FF, #9B59FF); }
+    .lux-card-3 .lux-hover-bar { background: linear-gradient(90deg, #7FFFD4, #00D68F); }
+    .lux-card-4 .lux-hover-bar { background: linear-gradient(90deg, #FFB6C1, #FF3975); }
+
+    /* Glass grid overlay */
+    .lux-grid-overlay {
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(255,255,255,0.02) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,0.02) 1px, transparent 1px);
+      background-size: 40px 40px;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    /* Star sparkles */
+    .lux-stars {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      z-index: 1;
+      overflow: hidden;
+    }
+
+    .lux-star {
+      position: absolute;
+      width: 2px; height: 2px;
+      border-radius: 50%;
+      background: white;
+      opacity: 0;
+      animation: starTwinkle linear infinite;
+    }
+
+    @keyframes starTwinkle {
+      0%, 100% { opacity: 0; transform: scale(0); }
+      50% { opacity: 0.8; transform: scale(1); }
+    }
+
+    @media (max-width: 640px) {
+      .luxury-grid { grid-template-columns: 1fr; gap: 1.5rem; }
+      .lux-card-inner { min-height: 260px; }
+    }
+  </style>
+
+  <div class="luxury-grid">
+
+    <!-- Card 1: Basan -->
+    <div class="lux-card lux-card-1" id="lc1">
+      <div class="lux-orb"></div>
+      <div class="lux-orb2"></div>
+      <div class="lux-shimmer"></div>
+      <div class="lux-grid-overlay"></div>
+      <div class="lux-stars" id="stars1"></div>
+      <div class="lux-card-inner">
+        <div class="lux-number">01</div>
+        <span class="lux-icon">🌿</span>
+        <div class="lux-name">Basan</div>
+        <div class="lux-date">✦ &nbsp;29 April 2025</div>
+        <hr class="lux-divider">
+        <div class="lux-info">
+          <div class="lux-info-row">
+            <span class="lux-info-icon">⏰</span>
+            <span class="lux-info-text"><strong>08:00 AM</strong> onwards</span>
+          </div>
+          <div class="lux-info-row">
+            <span class="lux-info-icon">📍</span>
+            <span class="lux-info-text"><strong>Ram Charan Dharamshala</strong></span>
+          </div>
+        </div>
+      </div>
+      <div class="lux-hover-bar"></div>
+    </div>
+
+    <!-- Card 2: Sangeet -->
+    <div class="lux-card lux-card-2" id="lc2">
+      <div class="lux-orb"></div>
+      <div class="lux-orb2"></div>
+      <div class="lux-shimmer"></div>
+      <div class="lux-grid-overlay"></div>
+      <div class="lux-stars" id="stars2"></div>
+      <div class="lux-card-inner">
+        <div class="lux-number">02</div>
+        <span class="lux-icon">🎶</span>
+        <div class="lux-name">Sangeet</div>
+        <div class="lux-date">✦ &nbsp;29 April 2025</div>
+        <hr class="lux-divider">
+        <div class="lux-info">
+          <div class="lux-info-row">
+            <span class="lux-info-icon">⏰</span>
+            <span class="lux-info-text"><strong>06:00 PM</strong> onwards</span>
+          </div>
+          <div class="lux-info-row">
+            <span class="lux-info-icon">📍</span>
+            <span class="lux-info-text"><strong>Ram Charan Dharamshala</strong></span>
+          </div>
+        </div>
+      </div>
+      <div class="lux-hover-bar"></div>
+    </div>
+
+    <!-- Card 3: Engagement -->
+    <div class="lux-card lux-card-3" id="lc3">
+      <div class="lux-orb"></div>
+      <div class="lux-orb2"></div>
+      <div class="lux-shimmer"></div>
+      <div class="lux-grid-overlay"></div>
+      <div class="lux-stars" id="stars3"></div>
+      <div class="lux-card-inner">
+        <div class="lux-number">03</div>
+        <span class="lux-icon">💍</span>
+        <div class="lux-name">Engagement</div>
+        <div class="lux-date">✦ &nbsp;30 April 2025</div>
+        <hr class="lux-divider">
+        <div class="lux-info">
+          <div class="lux-info-row">
+            <span class="lux-info-icon">⏰</span>
+            <span class="lux-info-text"><strong>12:15 PM</strong> onwards</span>
+          </div>
+          <div class="lux-info-row">
+            <span class="lux-info-icon">📍</span>
+            <span class="lux-info-text"><strong>Maheshwari Sewa Sadan</strong>, Malpura</span>
+          </div>
+        </div>
+      </div>
+      <div class="lux-hover-bar"></div>
+    </div>
+
+    <!-- Card 4: Wedding Night -->
+    <div class="lux-card lux-card-4" id="lc4">
+      <div class="lux-orb"></div>
+      <div class="lux-orb2"></div>
+      <div class="lux-shimmer"></div>
+      <div class="lux-grid-overlay"></div>
+      <div class="lux-stars" id="stars4"></div>
+      <div class="lux-card-inner">
+        <div class="lux-number">04</div>
+        <span class="lux-icon">🪔</span>
+        <div class="lux-name">Wedding Night</div>
+        <div class="lux-date">✦ &nbsp;30 April 2025</div>
+        <hr class="lux-divider">
+        <div class="lux-info">
+          <div class="lux-info-row">
+            <span class="lux-info-icon">⏰</span>
+            <span class="lux-info-text"><strong>Evening</strong> — All Night</span>
+          </div>
+          <div class="lux-info-row">
+            <span class="lux-info-icon">📍</span>
+            <span class="lux-info-text"><strong>Maheshwari Sewa Sadan</strong>, Malpura</span>
+          </div>
+        </div>
+      </div>
+      <div class="lux-hover-bar"></div>
+    </div>
+
+  </div>
+
+  <script>
+    // Generate twinkling stars inside each card
+    function spawnStars(containerId, color) {
+      const container = document.getElementById(containerId);
+      if (!container) return;
+      for (let i = 0; i < 18; i++) {
+        const star = document.createElement('div');
+        star.className = 'lux-star';
+        star.style.left = Math.random() * 100 + '%';
+        star.style.top = Math.random() * 100 + '%';
+        star.style.width = star.style.height = (1 + Math.random() * 2) + 'px';
+        star.style.background = color;
+        star.style.animationDuration = (2 + Math.random() * 4) + 's';
+        star.style.animationDelay = (Math.random() * 4) + 's';
+        container.appendChild(star);
+      }
+    }
+
+    spawnStars('stars1', '#FFD700');
+    spawnStars('stars2', '#C8A2FF');
+    spawnStars('stars3', '#7FFFD4');
+    spawnStars('stars4', '#FFB6C1');
+
+    // 3D tilt effect on mouse move
+    document.querySelectorAll('.lux-card').forEach(card => {
+      card.addEventListener('mousemove', (e) => {
+        const rect = card.getBoundingClientRect();
+        const cx = rect.left + rect.width / 2;
+        const cy = rect.top + rect.height / 2;
+        const dx = (e.clientX - cx) / (rect.width / 2);
+        const dy = (e.clientY - cy) / (rect.height / 2);
+        card.style.transform = `translateY(-14px) scale(1.02) rotateY(${dx * 6}deg) rotateX(${-dy * 4}deg)`;
+      });
+      card.addEventListener('mouseleave', () => {
+        card.style.transform = '';
+      });
+    });
+  </script>
+</section>
+
+<!-- ══════════ VENUE ══════════ -->
+<section id="venue">
+  <div class="reveal">
+    <span class="section-label">The Venues</span>
+    <h2 class="section-title">Where Magic Happens</h2>
+    <p style="margin-top:1rem; color:var(--text-light); font-size:0.9rem; line-height:1.8;">
+      Two beautiful spaces, adorned and ready to witness a love story for the ages.
+    </p>
+  </div>
+
+  <div class="venue-cards">
+    <div class="venue-card reveal">
+      <div class="venue-illustration">🏛️</div>
+      <div class="venue-info">
+        <span class="venue-tag">29 April — Basan & Sangeet</span>
+        <h3>Ram Charan Dharamshala</h3>
+        <p>A cherished community space filled with warmth — the perfect setting to begin our celebrations with song, laughter, and blessings.</p>
+      </div>
+    </div>
+
+    <div class="venue-card reveal">
+      <div class="venue-illustration">🌸</div>
+      <div class="venue-info">
+        <span class="venue-tag">30 April — Engagement & Wedding</span>
+        <h3>Maheshwari Sewa Sadan</h3>
+        <p>Malpura's beloved ceremonial hall — grand yet intimate, where Keshavi & Nihal will exchange their forever vows under golden light.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ CLOSING ══════════ -->
+<section id="closing">
+  <div class="closing-floral reveal">🌺 🌸 🌼 🌸 🌺</div>
+
+  <div class="reveal">
+    <blockquote class="closing-quote">
+      "Your presence will make our joy complete —<br>come, let's celebrate this beautiful beginning together."
+    </blockquote>
+
+    <p class="closing-sub">
+      We don't just invite you to a wedding —<br>
+      we invite you to a memory that will live in our hearts forever.<br><br>
+      With love, gratitude, and endless excitement,<br>
+      <strong style="color:var(--deep); font-family:'Cormorant Garamond',serif; font-size:1.1rem;">Keshavi & Nihal</strong>
+    </p>
+
+    <a href="#hero" class="cta-final">
+      🌸 &nbsp;Join Us in Celebration
+    </a>
+  </div>
+
+  <div class="closing-border reveal">
+    🌺 🌸 💍 🌸 🌺
+  </div>
+
+  <div class="divider reveal" style="margin-top: 2rem;">
+    <div class="divider-line"></div>
+    <span class="divider-icon" style="font-size:0.8rem; color:var(--gold); letter-spacing:0.1em; font-family:'Jost',sans-serif;">29 & 30 APRIL 2025</span>
+    <div class="divider-line right"></div>
+  </div>
+</section>
+
+<footer>
+  <p>Keshavi ❤️ Nihal &nbsp;·&nbsp; With love &amp; blessings &nbsp;·&nbsp; 29–30 April 2025</p>
+</footer>
+
+<script>
+  // ── Floating petals
+  const petals = ['🌸','🌺','🌼','✿','❀','🌷'];
+  const canvas = document.getElementById('petalCanvas');
+  function spawnPetal() {
+    const el = document.createElement('div');
+    el.className = 'petal';
+    el.textContent = petals[Math.floor(Math.random() * petals.length)];
+    el.style.left = Math.random() * 100 + 'vw';
+    el.style.fontSize = (0.7 + Math.random() * 0.8) + 'rem';
+    const dur = 8 + Math.random() * 12;
+    el.style.animationDuration = dur + 's';
+    el.style.animationDelay = Math.random() * 5 + 's';
+    canvas.appendChild(el);
+    setTimeout(() => el.remove(), (dur + 5) * 1000);
+  }
+  for (let i = 0; i < 15; i++) setTimeout(spawnPetal, i * 400);
+  setInterval(spawnPetal, 1500);
+
+  // ── Scroll reveal
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry, i) => {
+      if (entry.isIntersecting) {
+        entry.target.style.transitionDelay = '0.1s';
+        entry.target.classList.add('visible');
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.12 });
+  reveals.forEach(el => observer.observe(el));
+
+  // ── Stagger cards
+  document.querySelectorAll('.event-card').forEach((card, i) => {
+    card.style.transitionDelay = (i * 0.12) + 's';
+  });
+
+  // ── Nav dots
+  const dots = document.querySelectorAll('.nav-dot');
+  const sections = ['hero','invite','events','venue','closing'];
+  const sectionEls = sections.map(id => document.getElementById(id));
+
+  function updateDots() {
+    const scrollY = window.scrollY + window.innerHeight / 3;
+    sectionEls.forEach((sec, i) => {
+      if (sec && scrollY >= sec.offsetTop) {
+        dots.forEach(d => d.classList.remove('active'));
+        dots[i].classList.add('active');
+      }
+    });
+  }
+
+  window.addEventListener('scroll', updateDots);
+
+  dots.forEach((dot, i) => {
+    dot.addEventListener('click', () => {
+      sectionEls[i].scrollIntoView({ behavior: 'smooth' });
+    });
+  });
+</script>
+</body>
+</html>
